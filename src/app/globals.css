@@ -965,6 +965,7 @@ p {
 
 .dream-grid {
   grid-template-columns: 1.1fr 1.1fr 0.9fr;
+  gap: 24px;
 }
 
 .form-grid {
@@ -1117,12 +1118,177 @@ p {
 .tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 10px 14px;
+  align-items: baseline;
   margin-bottom: 18px;
 }
 
 .tab {
+  position: relative;
   padding: 8px 14px;
+}
+
+.bucket-subtitle {
+  color: rgba(255, 255, 255, 0.38);
+  font-size: 12px;
+  line-height: 1;
+}
+
+.dream-section {
+  position: relative;
+}
+
+.dream-section > .eyebrow {
+  margin-bottom: 20px;
+}
+
+.dream-column {
+  position: relative;
+  isolation: isolate;
+  padding-top: 4px;
+}
+
+.dream-column::before {
+  position: absolute;
+  top: 56px;
+  bottom: 8px;
+  left: 11px;
+  z-index: -1;
+  width: 1px;
+  content: "";
+  background: linear-gradient(180deg, transparent, rgba(86, 240, 214, 0.48), transparent);
+  box-shadow: 0 0 18px rgba(86, 240, 214, 0.28);
+}
+
+.dream-column::after {
+  position: absolute;
+  top: 78px;
+  right: 8%;
+  left: 22px;
+  z-index: -1;
+  height: 90px;
+  border-top: 1px solid rgba(143, 215, 255, 0.18);
+  border-radius: 50%;
+  content: "";
+  opacity: 0.7;
+  transform: rotate(-7deg);
+}
+
+.dream-column-far::before {
+  background: linear-gradient(180deg, transparent, rgba(141, 124, 255, 0.48), rgba(246, 216, 143, 0.26), transparent);
+  box-shadow: 0 0 18px rgba(141, 124, 255, 0.26);
+}
+
+.dream-column-far::after {
+  border-color: rgba(246, 216, 143, 0.16);
+  transform: rotate(8deg);
+}
+
+.dream-column-fruit::before {
+  background: linear-gradient(180deg, transparent, rgba(246, 216, 143, 0.42), transparent);
+  box-shadow: 0 0 18px rgba(246, 216, 143, 0.2);
+}
+
+.dream-column .tabs {
+  min-height: 48px;
+}
+
+.dream-column .tab {
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 4px 0 12px;
+  background: transparent;
+  color: white;
+  font-size: 26px;
+  font-weight: 720;
+  letter-spacing: 0;
+  box-shadow: none;
+  text-shadow:
+    0 0 18px rgba(143, 215, 255, 0.28),
+    0 0 32px rgba(86, 240, 214, 0.16);
+}
+
+.dream-column .tab::before {
+  margin-right: 9px;
+  font-size: 0.9em;
+}
+
+.dream-column .tab::after {
+  position: absolute;
+  right: -22px;
+  bottom: 3px;
+  left: 24px;
+  height: 1px;
+  content: "";
+  background: linear-gradient(90deg, rgba(86, 240, 214, 0.88), rgba(143, 215, 255, 0.42), transparent);
+  box-shadow: 0 0 16px rgba(86, 240, 214, 0.38);
+}
+
+.dream-column-far .tab::after {
+  background: linear-gradient(90deg, rgba(141, 124, 255, 0.78), rgba(246, 216, 143, 0.38), transparent);
+  box-shadow: 0 0 16px rgba(141, 124, 255, 0.32);
+}
+
+.dream-column-fruit .tab::after {
+  background: linear-gradient(90deg, rgba(246, 216, 143, 0.78), rgba(255, 179, 199, 0.38), transparent);
+  box-shadow: 0 0 16px rgba(246, 216, 143, 0.24);
+}
+
+.dream-grid .dream-card {
+  min-height: 172px;
+  margin: 0 0 14px 20px;
+  border: 0;
+  border-radius: 0;
+  padding: 18px 18px 18px 24px;
+  background:
+    radial-gradient(circle at 3px 50%, rgba(255, 255, 255, 0.58) 0 3px, transparent 4px),
+    linear-gradient(90deg, rgba(86, 240, 214, 0.16), transparent 52%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.032), transparent);
+  backdrop-filter: none;
+  box-shadow: inset 1px 0 0 rgba(86, 240, 214, 0.44);
+  transition:
+    background 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.dream-column-far .dream-card {
+  background:
+    radial-gradient(circle at 3px 50%, rgba(255, 255, 255, 0.5) 0 3px, transparent 4px),
+    linear-gradient(90deg, rgba(141, 124, 255, 0.14), rgba(246, 216, 143, 0.05) 48%, transparent),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.024), transparent);
+  box-shadow: inset 1px 0 0 rgba(141, 124, 255, 0.42);
+}
+
+.dream-column-fruit .dream-card {
+  background:
+    radial-gradient(circle at 3px 50%, rgba(246, 216, 143, 0.72) 0 3px, transparent 4px),
+    linear-gradient(90deg, rgba(246, 216, 143, 0.12), rgba(255, 179, 199, 0.05) 52%, transparent),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.024), transparent);
+  box-shadow: inset 1px 0 0 rgba(246, 216, 143, 0.4);
+}
+
+.dream-grid .dream-card:hover,
+.dream-grid .dream-card:focus-within {
+  background:
+    radial-gradient(circle at 3px 50%, rgba(255, 255, 255, 0.8) 0 3px, transparent 4px),
+    linear-gradient(90deg, rgba(143, 215, 255, 0.18), rgba(86, 240, 214, 0.08) 58%, transparent),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.045), transparent);
+  box-shadow:
+    inset 1px 0 0 rgba(143, 215, 255, 0.7),
+    0 0 28px rgba(86, 240, 214, 0.08);
+  transform: translateX(2px);
+}
+
+.dream-grid .dream-card::before {
+  top: 18px;
+  right: 4px;
+  font-size: 1.2em;
+}
+
+.dream-grid .dream-card h2 {
+  font-size: 26px;
 }
 
 .pocket-card p,

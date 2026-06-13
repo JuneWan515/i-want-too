@@ -17,7 +17,7 @@ const pocketSections: Array<{ id: PocketSection; label: string; icon: string }> 
   { id: "tree", label: "世界树", icon: "◇" },
   { id: "dreams", label: "梦想清单", icon: "◎" },
   { id: "other", label: "另一个我", icon: "◇" },
-  { id: "version", label: "人生版本升级", icon: "△" },
+  { id: "version", label: "来时路", icon: "△" },
 ];
 
 const branchStyles: CSSProperties[] = [
@@ -149,11 +149,13 @@ export default function PocketPage() {
         ) : null}
 
         {activeSection === "dreams" ? (
-          <section>
+          <section className="dream-section">
             <p className="eyebrow">梦想清单</p>
             <div className="dream-grid">
               <DreamColumn
                 title="近期"
+                tone="near"
+                subtitle="近在轨道的梦想"
                 emptyText="近期还没有种子。"
                 items={soon}
                 marker="不久后见。"
@@ -163,6 +165,8 @@ export default function PocketPage() {
               />
               <DreamColumn
                 title="远方"
+                tone="far"
+                subtitle="远在星海的梦想"
                 emptyText="远方还很安静。"
                 items={later}
                 marker="总有一天。"
@@ -170,12 +174,13 @@ export default function PocketPage() {
                 onMove={(id) => moveSeed(id, "soon")}
                 onComplete={openCompletion}
               />
-              <div>
+              <div className="dream-column dream-column-fruit">
                 <div className="tabs" aria-label="已经实现">
                   <button className="tab active" type="button">果实</button>
+                  <span className="bucket-subtitle">已经发光的结果</span>
                 </div>
                 {fruits.map((fruit) => (
-                  <article className="pocket-card" key={fruit.id}>
+                  <article className="pocket-card dream-card fruit-card" key={fruit.id}>
                     <p className="card-time">{fruit.completedAt}</p>
                     <h2>{fruit.wish}</h2>
                     <p>{fruit.note}</p>
@@ -192,7 +197,7 @@ export default function PocketPage() {
             <div className="section-heading-row">
               <div>
                 <p className="eyebrow">另一个我</p>
-                <h2>收藏过的平行人生</h2>
+                <h2>我也想要的平行人生</h2>
               </div>
             </div>
             <div className="version-grid">
@@ -237,7 +242,7 @@ export default function PocketPage() {
                 </div>
               </div>
               <div className="form-actions">
-                <button className="ghost-button primary" type="button">保存为新版本</button>
+                <button className="ghost-button primary" type="button">开启新的人生</button>
               </div>
             </form>
 
@@ -307,6 +312,8 @@ export default function PocketPage() {
 
 function DreamColumn({
   title,
+  tone,
+  subtitle,
   emptyText,
   items,
   marker,
@@ -315,6 +322,8 @@ function DreamColumn({
   onComplete,
 }: {
   title: string;
+  tone: "near" | "far";
+  subtitle: string;
   emptyText: string;
   items: DreamSeed[];
   marker: string;
@@ -323,13 +332,14 @@ function DreamColumn({
   onComplete: (seed: DreamSeed) => void;
 }) {
   return (
-    <div>
+    <div className={`dream-column dream-column-${tone}`}>
       <div className="tabs" aria-label={`${title}梦想`}>
         <button className="tab active" type="button">{title}</button>
+        <span className="bucket-subtitle">{subtitle}</span>
       </div>
       {items.length === 0 ? <p className="empty-state">{emptyText}</p> : null}
       {items.map((item) => (
-        <article className="pocket-card" key={item.id}>
+        <article className="pocket-card dream-card" key={item.id}>
           <p className="card-time">{marker}</p>
           <h2>{item.wish}</h2>
           <p>{item.source}</p>
